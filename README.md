@@ -57,8 +57,8 @@ generator rejects duplicates, so keep examples like the one above using a placeh
 
 ## The claims table cannot go stale
 
-`Pinned at` is the **last-touching commit** of each `provenBy` file, read from git at
-render time — never hand-typed. And a claim whose `provenBy` file doesn't exist fails
+`Pinned at` is the **content digest** (git blob hash) of each `provenBy` file, read from
+git at render time — never hand-typed. And a claim whose `provenBy` file doesn't exist fails
 the render outright. Stale pins and phantom claims become structurally impossible.
 
 <!-- descriptor:claims start -->
