@@ -47,6 +47,7 @@ Author the source in `trellis.json` (see this repo's own for the shape), then:
 
 ```sh
 # the package is not published: run it from a clone beside your repository
+(cd ../descriptor-kit && bun install)       # once
 bun ../descriptor-kit/src/cli.ts render .   # fill the managed blocks
 bun ../descriptor-kit/src/cli.ts check .    # exit 1 if the README has drifted
 ```
