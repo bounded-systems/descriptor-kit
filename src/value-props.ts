@@ -24,13 +24,16 @@ export function backingOf(f: ForcingFunction): Backing {
   return "learning-goal";
 }
 
-/** A value prop is backed iff none of its forcing functions are learning goals. */
+/** A value prop is backed iff it has at least one forcing function and none are learning goals.
+ *  An empty `forcing` list checks nothing, so it is never backed. */
 export function isValuePropBacked(vp: ValueProp): boolean {
+  if (vp.forcing.length === 0) return false;
   return vp.forcing.every((f) => backingOf(f) !== "learning-goal");
 }
 
-/** Fully backed = every FF is a live pure check that passes right now (no evidence items). */
+/** Fully backed = at least one FF, and every FF is a live pure check that passes right now (no evidence items). */
 export function isFullyBacked(vp: ValueProp): boolean {
+  if (vp.forcing.length === 0) return false;
   return vp.forcing.every((f) => "check" in f && f.check());
 }
 
