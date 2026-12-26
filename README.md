@@ -46,8 +46,9 @@ Add a marker pair for each block you want managed, where `‹block›` is one of
 Author the source in `trellis.json` (see this repo's own for the shape), then:
 
 ```sh
-bunx @bounded-systems/descriptor-kit render .   # fill the managed blocks
-bunx @bounded-systems/descriptor-kit check .    # exit 1 if the README has drifted
+# the package is not published: run it from a clone beside your repository
+bun ../descriptor-kit/src/cli.ts render .   # fill the managed blocks
+bun ../descriptor-kit/src/cli.ts check .    # exit 1 if the README has drifted
 ```
 
 Wire `check` into CI (see `.github/workflows/standard.yml`) and drift becomes a
